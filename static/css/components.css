@@ -1,0 +1,534 @@
+/* ======================================================================
+   Guardian AI — Component Styles
+   Cards, Tables, Badges, Buttons, Progress Bars, Forms
+   ====================================================================== */
+
+/* ---------------------------------------------------------------
+   STAT CARDS (Dashboard top row)
+   --------------------------------------------------------------- */
+.stat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+}
+
+.stat-card:hover {
+    border-color: var(--surface-border-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card.danger::before { background: var(--danger); opacity: 1; }
+.stat-card.success::before { background: var(--success); opacity: 1; }
+.stat-card.warning::before { background: var(--warning); opacity: 1; }
+.stat-card.info::before { background: var(--info); opacity: 1; }
+.stat-card.purple::before { background: var(--purple); opacity: 1; }
+
+.stat-card-content {
+    flex: 1;
+}
+
+.stat-card-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.stat-card-value {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-white);
+    line-height: 1.1;
+}
+
+.stat-card-trend {
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.stat-card-trend.up { color: var(--success); }
+.stat-card-trend.down { color: var(--danger); }
+
+.stat-card-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent);
+}
+
+.stat-card-icon.danger { background: rgba(239, 68, 68, 0.1); color: var(--danger); }
+.stat-card-icon.success { background: rgba(34, 197, 94, 0.1); color: var(--success); }
+.stat-card-icon.warning { background: rgba(245, 158, 11, 0.1); color: var(--warning); }
+.stat-card-icon.info { background: rgba(6, 182, 212, 0.1); color: var(--info); }
+.stat-card-icon.purple { background: rgba(139, 92, 246, 0.1); color: var(--purple); }
+
+/* Mini sparkline area in stat card */
+.stat-card-sparkline {
+    height: 40px;
+    margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------
+   GUARDIAN CARDS (Content panels)
+   --------------------------------------------------------------- */
+.guardian-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all var(--transition-normal);
+}
+
+.guardian-card:hover {
+    border-color: var(--surface-border-hover);
+}
+
+.guardian-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.guardian-card-title {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.guardian-card-title i {
+    color: var(--accent);
+}
+
+/* ---------------------------------------------------------------
+   DATA TABLES
+   --------------------------------------------------------------- */
+.guardian-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.guardian-table thead th {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--surface-border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.guardian-table tbody tr {
+    border-bottom: 1px solid var(--surface-border);
+    transition: background var(--transition-fast);
+}
+
+.guardian-table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.04);
+}
+
+.guardian-table tbody td {
+    padding: 14px 16px;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    vertical-align: middle;
+}
+
+.guardian-table tbody td:first-child {
+    color: var(--text-white);
+    font-weight: 500;
+}
+
+/* ---------------------------------------------------------------
+   STATUS BADGES
+   --------------------------------------------------------------- */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.badge-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+}
+
+.badge-available, .badge-success, .badge-receiving, .badge-resolved, .badge-active {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success);
+}
+.badge-available::before, .badge-success::before, .badge-receiving::before,
+.badge-resolved::before, .badge-active::before {
+    background: var(--success);
+}
+
+.badge-active_mission, .badge-warning, .badge-pending, .badge-dispatched {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning);
+}
+.badge-active_mission::before, .badge-warning::before,
+.badge-pending::before, .badge-dispatched::before {
+    background: var(--warning);
+}
+
+.badge-maintenance, .badge-danger, .badge-critical, .badge-at_capacity,
+.badge-critical_fuel, .badge-relief_required {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger);
+}
+.badge-maintenance::before, .badge-danger::before, .badge-critical::before,
+.badge-at_capacity::before, .badge-critical_fuel::before, .badge-relief_required::before {
+    background: var(--danger);
+}
+
+.badge-standby, .badge-info, .badge-in_progress, .badge-high {
+    background: rgba(6, 182, 212, 0.15);
+    color: var(--info);
+}
+.badge-standby::before, .badge-info::before, .badge-in_progress::before, .badge-high::before {
+    background: var(--info);
+}
+
+.badge-off_duty, .badge-secondary, .badge-closed, .badge-cancelled, .badge-low, .badge-medium {
+    background: rgba(148, 163, 184, 0.15);
+    color: var(--text-muted);
+}
+.badge-off_duty::before, .badge-secondary::before, .badge-closed::before,
+.badge-cancelled::before, .badge-low::before, .badge-medium::before {
+    background: var(--text-muted);
+}
+
+/* Priority badges with distinct colors */
+.priority-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.priority-critical { background: var(--danger); color: white; }
+.priority-high { background: var(--warning); color: #000; }
+.priority-medium { background: var(--info); color: white; }
+.priority-low { background: var(--success); color: white; }
+
+/* ---------------------------------------------------------------
+   BUTTONS
+   --------------------------------------------------------------- */
+.btn-guardian {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-guardian-primary {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-guardian-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.btn-guardian-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-guardian-danger:hover {
+    box-shadow: 0 0 20px var(--danger-glow);
+}
+
+.btn-guardian-outline {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--surface-border);
+}
+
+.btn-guardian-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.btn-guardian-purple {
+    background: linear-gradient(135deg, var(--purple), var(--accent));
+    color: white;
+}
+
+.btn-guardian-purple:hover {
+    box-shadow: 0 0 25px var(--purple-glow);
+}
+
+/* ---------------------------------------------------------------
+   FUEL / PROGRESS BARS
+   --------------------------------------------------------------- */
+.fuel-bar {
+    width: 100px;
+    height: 6px;
+    background: var(--primary-lighter);
+    border-radius: 3px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.fuel-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width var(--transition-slow);
+}
+
+.fuel-bar-fill.good { background: var(--success); }
+.fuel-bar-fill.moderate { background: var(--warning); }
+.fuel-bar-fill.critical { background: var(--danger); }
+
+.shift-bar {
+    width: 80px;
+    height: 4px;
+    background: var(--primary-lighter);
+    border-radius: 2px;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.shift-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--accent);
+    transition: width var(--transition-slow);
+}
+
+.shift-bar-fill.warning { background: var(--warning); }
+.shift-bar-fill.danger { background: var(--danger); }
+
+/* ---------------------------------------------------------------
+   FORMS (Dark Theme)
+   --------------------------------------------------------------- */
+.guardian-form .form-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.guardian-form .form-control,
+.guardian-form .form-select {
+    background: var(--primary);
+    border: 1px solid var(--surface-border);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    transition: border-color var(--transition-fast);
+}
+
+.guardian-form .form-control:focus,
+.guardian-form .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+    background: var(--primary);
+    color: var(--text-primary);
+}
+
+.guardian-form .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------
+   MODAL (Dark Theme)
+   --------------------------------------------------------------- */
+.guardian-modal {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+}
+
+.guardian-modal .modal-header {
+    border-bottom: 1px solid var(--surface-border);
+    padding: 20px 24px;
+}
+
+.guardian-modal .modal-body {
+    padding: 24px;
+}
+
+.guardian-modal .modal-footer {
+    border-top: 1px solid var(--surface-border);
+    padding: 16px 24px;
+}
+
+/* ---------------------------------------------------------------
+   PAGINATION
+   --------------------------------------------------------------- */
+.guardian-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.guardian-pagination .page-numbers {
+    display: flex;
+    gap: 4px;
+}
+
+.guardian-pagination .page-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid var(--surface-border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    font-size: 0.8rem;
+}
+
+.guardian-pagination .page-btn:hover,
+.guardian-pagination .page-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+/* ---------------------------------------------------------------
+   TOAST NOTIFICATIONS
+   --------------------------------------------------------------- */
+.guardian-toast {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    min-width: 300px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.guardian-toast.success { border-left: 4px solid var(--success); }
+.guardian-toast.error { border-left: 4px solid var(--danger); }
+.guardian-toast.warning { border-left: 4px solid var(--warning); }
+.guardian-toast.info { border-left: 4px solid var(--info); }
+
+/* ---------------------------------------------------------------
+   ALGORITHM LOG CONSOLE
+   --------------------------------------------------------------- */
+.algo-console {
+    background: var(--primary-dark);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    max-height: 300px;
+    overflow-y: auto;
+    line-height: 1.8;
+}
+
+.algo-console .log-info { color: var(--info); }
+.algo-console .log-step { color: var(--text-secondary); }
+.algo-console .log-success { color: var(--success); }
+.algo-console .log-fail { color: var(--danger); }
+.algo-console .log-backtrack { color: var(--warning); }
+
+/* ---------------------------------------------------------------
+   EMPTY STATE
+   --------------------------------------------------------------- */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------------
+   LOADING SPINNER
+   --------------------------------------------------------------- */
+.guardian-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--surface-border);
+    border-top: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Fire & Police Stations{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">Fire & Police Stations</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Active hub monitoring &bull; Personnel readiness &bull; AI strategic suggestions</p></div>
+</div>
+<div class="row g-3 mb-3" data-aos="fade-up">
+    <div class="col-md-3"><div class="stat-card info"><div class="stat-card-content"><div class="stat-card-label">Total Active Units</div><div class="stat-card-value" id="sUnits">—</div></div><div class="stat-card-icon info"><i class="fas fa-building-shield"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card success"><div class="stat-card-content"><div class="stat-card-label">Avg Readiness</div><div class="stat-card-value" id="sReady">—</div></div><div class="stat-card-icon success"><i class="fas fa-gauge"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card warning"><div class="stat-card-content"><div class="stat-card-label">Fire Stations</div><div class="stat-card-value" id="sFire">—</div></div><div class="stat-card-icon warning"><i class="fas fa-fire"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card purple"><div class="stat-card-content"><div class="stat-card-label">Police Precincts</div><div class="stat-card-value" id="sPolice">—</div></div><div class="stat-card-icon purple"><i class="fas fa-shield-halved"></i></div></div></div>
+</div>
+<div class="row" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-lg-7">
+        <div class="guardian-card" style="padding:0; overflow:hidden;"><div id="stationsMap" style="height:400px;"></div></div>
+    </div>
+    <div class="col-lg-5">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-fire"></i> Fire Stations</h5></div>
+            <div id="fireStationsList"></div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-shield-halved"></i> Police Precincts</h5></div>
+            <div id="policeStationsList"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/map_utils.js' %}"></script>
+<script src="{% static 'js/stations.js' %}"></script>
+{% endblock %}

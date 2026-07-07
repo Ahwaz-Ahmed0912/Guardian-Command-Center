@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guardian AI — Secure Command Center Login">
+    <title>Guardian AI — Command Access</title>
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+    <div class="login-page">
+        <!-- Vertical Text -->
+        <div class="login-vertical-text">AI SMART EMERGENCY RESPONSE & RESCUE MANAGEMENT SYSTEM</div>
+
+        <div class="login-container">
+            <!-- Left Panel — AI Brain Visual -->
+            <div class="login-visual" data-aos="fade-right" data-aos-duration="800">
+                <div class="login-visual-image">
+                    <div class="brain-visual">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+                <div class="login-visual-info">
+                    <h3><i class="fas fa-shield-halved"></i> AI-Powered Command Center</h3>
+                    <p>Powered by Constraint Satisfaction, Genetic Algorithms, and Adversarial Search for intelligent emergency response coordination.</p>
+                </div>
+            </div>
+
+            <!-- Right Panel — Login Form -->
+            <div class="login-form-panel" data-aos="fade-left" data-aos-duration="800" data-aos-delay="200">
+                <div class="login-form-container">
+                    <!-- Logo -->
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <i class="fas fa-shield-halved"></i>
+                        </div>
+                        <h1>Guardian AI</h1>
+                        <p>Command Center</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    {% if error %}
+                    <div class="login-error">
+                        <i class="fas fa-circle-xmark"></i>
+                        {{ error }}
+                    </div>
+                    {% endif %}
+
+                    <!-- Login Form -->
+                    <form method="POST" action="{% url 'login' %}" id="loginForm">
+                        {% csrf_token %}
+
+                        <div class="login-field">
+                            <label for="username">Operator Identification</label>
+                            <div class="login-input-wrapper">
+                                <i class="fas fa-user-shield"></i>
+                                <input type="text" id="username" name="username"
+                                       placeholder="Enter username" required autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="login-field">
+                            <label for="password">Security Passphrase</label>
+                            <div class="login-input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="password" name="password"
+                                       placeholder="Enter passphrase" required autocomplete="current-password">
+                            </div>
+                        </div>
+
+                        <div class="login-options">
+                            <label class="login-remember">
+                                <input type="checkbox" name="remember" checked>
+                                Keep Session Active
+                            </label>
+                            <a href="#" class="login-forgot">Recovery Protocol</a>
+                        </div>
+
+                        <button type="submit" class="login-submit-btn">
+                            <i class="fas fa-right-to-bracket"></i>
+                            Command Access
+                        </button>
+                    </form>
+
+                    <!-- System Status -->
+                    <div class="login-status">
+                        <span>
+                            <span class="status-dot"></span>
+                            All Systems Operational
+                        </span>
+                        <span>Guardian AI v2.0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 600, easing: 'ease-out-cubic', once: true });
+    </script>
+</body>
+</html>

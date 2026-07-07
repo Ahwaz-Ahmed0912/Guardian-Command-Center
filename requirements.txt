@@ -1,0 +1,30 @@
+# ======================================================================
+# Guardian AI — AI Smart Emergency Response & Rescue Management System
+# Python Dependencies
+# ======================================================================
+
+# Django Core
+Django>=4.2,<5.0
+djangorestframework>=3.14,<4.0
+
+# AI Libraries
+python-constraint>=1.4.0
+networkx>=3.1
+numpy>=1.24
+
+# Utilities
+django-cors-headers>=4.2
+python-dateutil>=2.8
+
+# Report Generation
+reportlab>=4.0
+
+# Channels & Real-time
+daphne>=4.0.0
+channels>=4.0.0
+channels-redis>=4.1.0
+
+# Celery & Background Tasks
+celery>=5.3.4
+sqlalchemy>=2.0
+redis>=5.0.1

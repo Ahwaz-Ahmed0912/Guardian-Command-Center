@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Analytics & Reports{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">Analytics & Reports</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Operational intelligence &bull; Performance metrics &bull; Executive reporting</p></div>
+    <div class="d-flex gap-2">
+        <div class="btn-group" role="group">
+            <button class="btn btn-sm btn-outline-light active" onclick="setTimeRange('24h', this)">24h</button>
+            <button class="btn btn-sm btn-outline-light" onclick="setTimeRange('7d', this)">7 Days</button>
+            <button class="btn btn-sm btn-outline-light" onclick="setTimeRange('30d', this)">30 Days</button>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3" data-aos="fade-up">
+    <!-- Response Time Chart -->
+    <div class="col-lg-8">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-chart-area"></i> Average Response Time</h5></div>
+            <canvas id="responseTimeChart" height="250"></canvas>
+        </div>
+    </div>
+
+    <!-- AI Accuracy -->
+    <div class="col-lg-4">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-bullseye"></i> AI Diagnostic Accuracy</h5></div>
+            <div class="text-center py-3">
+                <div style="font-size:3rem; font-weight:800; color:var(--success);">94.2%</div>
+                <div class="text-muted" style="font-size:0.82rem;">Overall AI optimization accuracy</div>
+            </div>
+            <div class="d-flex justify-content-between mb-2"><span class="text-muted" style="font-size:0.82rem;">CSP Validity</span><span class="text-success">98.1%</span></div>
+            <div class="d-flex justify-content-between mb-2"><span class="text-muted" style="font-size:0.82rem;">GA Improvement</span><span class="text-warning">91.4%</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted" style="font-size:0.82rem;">Minimax Accuracy</span><span class="text-info">93.2%</span></div>
+        </div>
+    </div>
+
+    <!-- Incident Distribution -->
+    <div class="col-lg-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-chart-pie"></i> Incident Distribution</h5></div>
+            <canvas id="incidentDistChart" height="250"></canvas>
+        </div>
+    </div>
+
+    <!-- Operational Efficiency -->
+    <div class="col-lg-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-chart-line"></i> Operational Efficiency</h5></div>
+            <canvas id="efficiencyChart" height="250"></canvas>
+        </div>
+    </div>
+
+    <!-- Executive Reporting -->
+    <div class="col-12">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-file-pdf"></i> Executive Reporting</h5></div>
+            <div class="d-flex gap-3 flex-wrap">
+                <button class="btn-guardian btn-guardian-primary" onclick="generateReport('pdf')"><i class="fas fa-file-pdf"></i> Download PDF</button>
+                <button class="btn-guardian btn-guardian-outline" onclick="generateReport('csv')"><i class="fas fa-file-csv"></i> Export CSV</button>
+                <button class="btn-guardian btn-guardian-outline"><i class="fas fa-clock"></i> Schedule Auto-Report</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/analytics.js' %}"></script>{% endblock %}

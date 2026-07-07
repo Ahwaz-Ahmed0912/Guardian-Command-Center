@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Driver Management{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div>
+        <h2 class="mb-1">Driver Management</h2>
+        <p class="text-muted mb-0" style="font-size:0.82rem;">Personnel roster &bull; Shift telemetry &bull; Performance tracking</p>
+    </div>
+    <button class="btn-guardian btn-guardian-primary" onclick="openCreateDriverModal()">
+        <i class="fas fa-plus"></i> Add Driver
+    </button>
+</div>
+
+<!-- Driver Status Cards -->
+<div class="row g-3 mb-3" data-aos="fade-up">
+    <div class="col-md-3"><div class="stat-card info"><div class="stat-card-content"><div class="stat-card-label">Active Duty</div><div class="stat-card-value" id="dActive">—</div></div><div class="stat-card-icon info"><i class="fas fa-user-shield"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card danger"><div class="stat-card-content"><div class="stat-card-label">Critical Load</div><div class="stat-card-value" id="dCritical">—</div></div><div class="stat-card-icon danger"><i class="fas fa-gauge-high"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card success"><div class="stat-card-content"><div class="stat-card-label">Standby</div><div class="stat-card-value" id="dStandby">—</div></div><div class="stat-card-icon success"><i class="fas fa-clock"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card"><div class="stat-card-content"><div class="stat-card-label">Off Duty</div><div class="stat-card-value" id="dOffDuty">—</div></div><div class="stat-card-icon"><i class="fas fa-moon"></i></div></div></div>
+</div>
+
+<!-- Performance Telemetry Table -->
+<div class="guardian-card" data-aos="fade-up" data-aos-delay="100">
+    <div class="guardian-card-header">
+        <h5 class="guardian-card-title"><i class="fas fa-chart-line"></i> Performance Telemetry</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="guardian-table">
+            <thead>
+                <tr><th>Name</th><th>License</th><th>Class</th><th>Experience</th><th>Shift</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="driversTableBody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/drivers.js' %}"></script>{% endblock %}

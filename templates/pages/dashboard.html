@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Command Dashboard{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div>
+        <h2 class="mb-1">Command Dashboard</h2>
+        <p class="text-muted mb-0" style="font-size:0.82rem;">Real-time operational overview &bull; All systems monitored</p>
+    </div>
+    <div class="d-flex gap-2">
+        <button class="btn-guardian btn-guardian-purple" onclick="startDemoMode()" id="demoBtn"><i class="fas fa-film"></i> Demo Mode</button>
+        <span class="badge-status badge-active"><i class="fas fa-satellite-dish me-1"></i> LIVE</span>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="dashboard-stats-grid" data-aos="fade-up" data-aos-delay="100">
+    <div class="stat-card danger" id="statActiveEmergencies">
+        <div class="stat-card-content">
+            <div class="stat-card-label">Active Emergencies</div>
+            <div class="stat-card-value" id="valActiveEmergencies">—</div>
+            <div class="stat-card-trend down"><i class="fas fa-arrow-up me-1"></i>+2 last hour</div>
+        </div>
+        <div class="stat-card-icon danger"><i class="fas fa-triangle-exclamation"></i></div>
+    </div>
+
+    <div class="stat-card success" id="statResolved">
+        <div class="stat-card-content">
+            <div class="stat-card-label">Resolved Today</div>
+            <div class="stat-card-value" id="valResolved">—</div>
+            <div class="stat-card-trend up"><i class="fas fa-arrow-up me-1"></i>+5 today</div>
+        </div>
+        <div class="stat-card-icon success"><i class="fas fa-circle-check"></i></div>
+    </div>
+
+    <div class="stat-card info" id="statAvailableUnits">
+        <div class="stat-card-content">
+            <div class="stat-card-label">Available Units</div>
+            <div class="stat-card-value" id="valAvailableUnits">—</div>
+            <div class="stat-card-trend"><i class="fas fa-truck-medical me-1"></i>Fleet ready</div>
+        </div>
+        <div class="stat-card-icon info"><i class="fas fa-truck-medical"></i></div>
+    </div>
+
+    <div class="stat-card warning" id="statResponseTime">
+        <div class="stat-card-content">
+            <div class="stat-card-label">Avg Response Time</div>
+            <div class="stat-card-value" id="valResponseTime">—</div>
+            <div class="stat-card-trend up"><i class="fas fa-arrow-down me-1"></i>-0.3 min</div>
+        </div>
+        <div class="stat-card-icon warning"><i class="fas fa-stopwatch"></i></div>
+    </div>
+</div>
+
+<!-- Main Content: Map + Right Panel -->
+<div class="dashboard-main" data-aos="fade-up" data-aos-delay="200">
+    <!-- Map -->
+    <div>
+        <div class="guardian-card" style="padding:0; overflow:hidden;">
+            <div id="dashboardMap" style="height:500px;"></div>
+            <div class="map-legend">
+                <div class="map-legend-item">
+                    <span class="map-legend-dot emergency"></span> Emergency
+                </div>
+                <div class="map-legend-item">
+                    <span class="map-legend-dot enroute"></span> En Route
+                </div>
+                <div class="map-legend-item">
+                    <span class="map-legend-dot available"></span> Available
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="dashboard-right-panel">
+        <!-- AI Insights -->
+        <div class="guardian-card">
+            <div class="guardian-card-header">
+                <h5 class="guardian-card-title"><i class="fas fa-brain"></i> AI Insights</h5>
+                <span class="badge-status badge-active">LIVE</span>
+            </div>
+            <div id="aiInsightsPanel">
+                <div class="d-flex align-items-start gap-3 mb-3 p-2" style="background:var(--primary); border-radius:var(--radius-sm);">
+                    <i class="fas fa-bolt text-warning mt-1"></i>
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--text-white);">Optimization Complete</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">GA reduced avg response by 18%</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start gap-3 mb-3 p-2" style="background:var(--primary); border-radius:var(--radius-sm);">
+                    <i class="fas fa-route text-info mt-1"></i>
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--text-white);">Route Recalculated</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Traffic event on R-04 avoided</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start gap-3 p-2" style="background:var(--primary); border-radius:var(--radius-sm);">
+                    <i class="fas fa-shield-halved text-success mt-1"></i>
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--text-white);">CSP Valid</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">All constraints satisfied</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Traffic Alerts -->
+        <div class="guardian-card">
+            <div class="guardian-card-header">
+                <h5 class="guardian-card-title"><i class="fas fa-car-burst"></i> Traffic Alerts</h5>
+            </div>
+            <div id="trafficAlertsPanel">
+                <div class="d-flex align-items-start gap-3 mb-3 p-2" style="background:rgba(239,68,68,0.08); border-radius:var(--radius-sm); border-left:3px solid var(--danger);">
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--danger);">Multi-Vehicle Accident</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">I-280 Northbound — 3 lanes blocked</div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-start gap-3 p-2" style="background:rgba(245,158,11,0.08); border-radius:var(--radius-sm); border-left:3px solid var(--warning);">
+                    <div>
+                        <div style="font-size:0.82rem; color:var(--warning);">Flood Warning</div>
+                        <div style="font-size:0.75rem; color:var(--text-muted);">Market Street Underpass submerged</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Simulation Status -->
+        <div class="guardian-card">
+            <div class="guardian-card-header">
+                <h5 class="guardian-card-title"><i class="fas fa-play-circle"></i> Simulation</h5>
+                <span class="badge-status badge-standby">IDLE</span>
+            </div>
+            <p style="font-size:0.82rem;">No active simulation running.</p>
+            <button class="btn-guardian btn-guardian-outline btn-sm w-100" onclick="window.location.href='/scheduling/'">
+                <i class="fas fa-brain"></i> Launch AI Pipeline
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Bottom Charts Row -->
+<div class="row mt-3" data-aos="fade-up" data-aos-delay="300">
+    <div class="col-md-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header">
+                <h5 class="guardian-card-title"><i class="fas fa-chart-bar"></i> Emergency Load</h5>
+            </div>
+            <canvas id="emergencyLoadChart" height="200"></canvas>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header">
+                <h5 class="guardian-card-title"><i class="fas fa-chart-line"></i> Vehicle Utilization</h5>
+            </div>
+            <canvas id="vehicleUtilChart" height="200"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/map_utils.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

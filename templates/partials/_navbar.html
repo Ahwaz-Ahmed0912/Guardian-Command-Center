@@ -1,0 +1,55 @@
+{% load static %}
+<!-- ============================================================
+     Guardian AI — Top Navigation Bar
+     Matches design: search, Live Feeds/Resource Map, notifications,
+     settings, Dispatch Unit button, user avatar
+     ============================================================ -->
+<header class="top-navbar" id="topNavbar">
+    <div class="navbar-left">
+        <!-- Mobile Toggle -->
+        <button class="sidebar-toggle d-lg-none" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Search Bar -->
+        <div class="navbar-search">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search system assets..." id="globalSearch">
+        </div>
+    </div>
+
+    <div class="navbar-center">
+        <a href="{% url 'dashboard' %}" class="nav-tab active" data-tab="live">Live Feeds</a>
+        <a href="{% url 'routes' %}" class="nav-tab" data-tab="map">Resource Map</a>
+    </div>
+
+    <div class="navbar-right">
+        <!-- Notification Bell -->
+        <button class="navbar-icon-btn" id="notificationBtn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge">3</span>
+        </button>
+
+        <!-- Settings -->
+        <a href="{% url 'settings' %}" class="navbar-icon-btn" title="System Settings">
+            <i class="fas fa-sliders"></i>
+        </a>
+
+        <!-- AI Analytics -->
+        <a href="{% url 'analytics' %}" class="navbar-action-btn ai-analytics-btn">
+            AI Analytics
+        </a>
+
+        <!-- Dispatch Unit Button -->
+        <a href="{% url 'emergencies' %}" class="navbar-action-btn dispatch-btn">
+            Dispatch Unit
+        </a>
+
+        <!-- User Avatar -->
+        <div class="navbar-user" id="userMenu">
+            <div class="user-avatar">
+                <i class="fas fa-user-astronaut"></i>
+            </div>
+        </div>
+    </div>
+</header>

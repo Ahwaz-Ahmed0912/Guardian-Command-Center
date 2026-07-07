@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AI Scheduling — CSP{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/scheduling.css' %}">{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">AI Scheduling Engine</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Constraint Satisfaction Problem — Backtracking + Forward Checking + AC-3 + MRV + LCV</p></div>
+    <div>
+        <div id="pipelineStatusBadge" class="badge bg-secondary p-2 me-2"><i class="fas fa-satellite-dish"></i> Awaiting Trigger...</div>
+        <button class="btn-guardian btn-guardian-primary" id="runCspBtn" onclick="runCSP()"><i class="fas fa-play"></i> Run CSP</button>
+    </div>
+</div>
+
+<div class="csp-layout" data-aos="fade-up">
+    <!-- Left: Variables -->
+    <div class="csp-panel">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-cube"></i> Variables (X)</h5></div>
+            <div id="cspVariables">
+                <div class="csp-variable-item"><span>X₁: Vehicle Assignment</span><span class="text-muted">Ø</span></div>
+                <div class="csp-variable-item"><span>X₂: Driver Assignment</span><span class="text-muted">Ø</span></div>
+                <div class="csp-variable-item"><span>X₃: Hospital Selection</span><span class="text-muted">Ø</span></div>
+                <div class="csp-variable-item"><span>X₄: Route Selection</span><span class="text-muted">Ø</span></div>
+                <div class="csp-variable-item"><span>X₅: Departure Time</span><span class="text-muted">Ø</span></div>
+            </div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-layer-group"></i> Domains (D)</h5></div>
+            <div id="cspDomains">
+                <div class="mb-2"><span class="label-upper">Vehicles</span><div class="mt-1" id="domainVehicles"></div></div>
+                <div class="mb-2"><span class="label-upper">Drivers</span><div class="mt-1" id="domainDrivers"></div></div>
+                <div><span class="label-upper">Hospitals</span><div class="mt-1" id="domainHospitals"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Center: Tree Visualization -->
+    <div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-project-diagram"></i> Backtracking Algorithm</h5></div>
+            <div class="csp-tree-container">
+                <canvas id="cspTreeCanvas" class="csp-tree-canvas"></canvas>
+                <div class="tree-legend">
+                    <div class="tree-legend-item"><span class="tree-legend-dot" style="background:#3B82F6;"></span> Vehicle</div>
+                    <div class="tree-legend-item"><span class="tree-legend-dot" style="background:#F59E0B;"></span> Driver</div>
+                    <div class="tree-legend-item"><span class="tree-legend-dot" style="background:#22C55E;"></span> Hospital</div>
+                    <div class="tree-legend-item"><span class="tree-legend-dot" style="background:#8B5CF6;"></span> Route</div>
+                    <div class="tree-legend-item"><span class="tree-legend-dot backtracked"></span> Rejected/Backtrack</div>
+                </div>
+            </div>
+        </div>
+        <!-- Step-by-Step Log -->
+        <div class="guardian-card mt-3">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-terminal"></i> Step-by-Step Log</h5></div>
+            <div class="algo-console" id="cspLog">
+                <div class="log-info">[SYSTEM] CSP Engine initialized. Awaiting execution...</div>
+                <div class="log-step">[INFO] Variables: 5 | Constraints: 7 | Domains loaded</div>
+                <div class="log-step">[INFO] Press "Run CSP" to start constraint resolution.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Assignments + Health -->
+    <div class="csp-panel">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-check-double"></i> Constraints (C)</h5></div>
+            <div id="cspConstraints">
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>Vehicle must have fuel ≥ route requirement</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>Driver hours ≤ max working hours</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>Hospital must be receiving</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>Route must be clear (not blocked)</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>Vehicle type matches emergency type</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>No double-assignment of vehicle</span></div>
+                <div class="csp-constraint-item"><span class="csp-constraint-icon active"></span><span>No double-assignment of driver</span></div>
+            </div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-list-check"></i> Live Assignments</h5></div>
+            <div id="cspAssignments"><p class="text-muted" style="font-size:0.82rem;">No assignments yet. Run CSP to generate.</p></div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-microchip"></i> AI Health</h5></div>
+            <div class="mb-2 d-flex justify-content-between"><span class="text-muted" style="font-size:0.82rem;">Nodes Explored</span><span class="font-mono" id="cspNodes">0</span></div>
+            <div class="mb-2 d-flex justify-content-between"><span class="text-muted" style="font-size:0.82rem;">Backtracks</span><span class="font-mono" id="cspBacktracks">0</span></div>
+            <div class="d-flex justify-content-between"><span class="text-muted" style="font-size:0.82rem;">Execution Time</span><span class="font-mono" id="cspTime">—</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/scheduling.js' %}"></script>{% endblock %}

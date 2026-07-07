@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Traffic & Route Control{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">Traffic & Route Control</h2><p class="text-muted mb-0" style="font-size:0.82rem;">AI-optimized routing &bull; Real-time traffic &bull; Incident management</p></div>
+    <button class="btn-guardian btn-guardian-primary" onclick="openCreateRouteModal()"><i class="fas fa-plus"></i> Add Route</button>
+</div>
+<div class="row" data-aos="fade-up">
+    <div class="col-lg-8">
+        <div class="guardian-card" style="padding:0; overflow:hidden;"><div id="routeMap" style="height:500px;"></div></div>
+        <div class="guardian-card mt-3">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-route"></i> Route Registry</h5></div>
+            <div class="table-responsive">
+                <table class="guardian-table"><thead><tr><th>Route</th><th>From</th><th>To</th><th>Distance</th><th>ETA</th><th>Traffic</th><th>Road</th><th>Actions</th></tr></thead>
+                    <tbody id="routesTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-car-burst"></i> Traffic Alerts</h5></div>
+            <div id="trafficAlertsList"></div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-robot"></i> AI Route Insight</h5></div>
+            <div class="p-3" style="background:rgba(34,197,94,0.08); border-radius:var(--radius-sm);">
+                <div style="font-size:0.85rem; color:var(--success); font-weight:600; margin-bottom:6px;"><i class="fas fa-check-circle me-1"></i> Optimal Route Detected</div>
+                <div style="font-size:0.82rem; color:var(--text-secondary);">R-05 Central Loop to Central Emergency Hospital via Metro HQ. ETA: 6 min. Fuel: 0.48L.</div>
+            </div>
+            <button class="btn-guardian btn-guardian-purple w-100 mt-3"><i class="fas fa-bolt"></i> Apply Optimization</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/map_utils.js' %}"></script>
+<script src="{% static 'js/routes.js' %}"></script>
+{% endblock %}

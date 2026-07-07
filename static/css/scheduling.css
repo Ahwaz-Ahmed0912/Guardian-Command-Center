@@ -1,0 +1,111 @@
+/* ======================================================================
+   Guardian AI — AI Scheduling (CSP) Page Styles
+   ====================================================================== */
+
+.csp-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr 280px;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Variable/Domain/Constraint panels */
+.csp-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.csp-variable-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--primary);
+    border-left: 3px solid var(--text-muted);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.csp-variable-item.assigned { border-left-color: var(--success); color: var(--success); }
+.csp-variable-item.processing { border-left-color: var(--warning); color: var(--warning); }
+.csp-variable-item.failed { border-left-color: var(--danger); color: var(--danger); }
+
+.csp-domain-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(59, 130, 246, 0.12);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    margin: 3px;
+}
+
+.csp-constraint-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--primary);
+    border-radius: var(--radius-sm);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.csp-constraint-icon {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    margin-top: 5px;
+    flex-shrink: 0;
+}
+
+.csp-constraint-icon.active { background: var(--danger); }
+.csp-constraint-icon.satisfied { background: var(--success); }
+
+/* Tree Visualization */
+.csp-tree-container {
+    min-height: 400px;
+    position: relative;
+}
+
+.csp-tree-canvas {
+    width: 100%;
+    height: 400px;
+    background: var(--primary-dark);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--surface-border);
+}
+
+.tree-legend {
+    display: flex;
+    gap: 20px;
+    padding: 12px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.tree-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.tree-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.tree-legend-dot.valid { background: var(--accent); }
+.tree-legend-dot.backtracked { background: var(--danger); }
+.tree-legend-dot.unexplored { background: var(--text-muted); }
+
+@media (max-width: 1024px) {
+    .csp-layout {
+        grid-template-columns: 1fr;
+    }
+}

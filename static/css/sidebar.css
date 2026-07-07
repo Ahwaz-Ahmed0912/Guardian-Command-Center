@@ -1,0 +1,182 @@
+/* ======================================================================
+   Guardian AI — Sidebar Styles
+   ====================================================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--primary-dark);
+    border-right: 1px solid var(--surface-border);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: width var(--transition-normal);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Brand / Logo */
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background: linear-gradient(135deg, var(--accent), var(--info));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1.2;
+}
+
+.brand-subtitle {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Navigation */
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 0;
+    overflow-y: auto;
+}
+
+.nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 2px 8px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 400;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.nav-link i {
+    width: 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+}
+
+.nav-link:hover {
+    color: var(--text-white);
+    background: rgba(59, 130, 246, 0.08);
+}
+
+.nav-link.active {
+    color: var(--text-white);
+    background: rgba(59, 130, 246, 0.12);
+    border-left: 3px solid var(--accent);
+    padding-left: 13px;
+    font-weight: 500;
+}
+
+.nav-link.active i {
+    color: var(--accent);
+}
+
+/* Bottom Section */
+.sidebar-bottom {
+    padding: 12px 12px 16px;
+    border-top: 1px solid var(--surface-border);
+    margin-top: auto;
+}
+
+/* Emergency Mode Button */
+.emergency-mode-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.emergency-mode-btn:hover {
+    background: #DC2626;
+    box-shadow: 0 0 25px var(--danger-glow);
+    color: white;
+    transform: scale(1.02);
+}
+
+.emergency-mode-btn i {
+    font-size: 1rem;
+}
+
+/* Footer Links */
+.sidebar-footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.footer-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--text-secondary);
+    background: rgba(148, 163, 184, 0.05);
+}
+
+.footer-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.85rem;
+}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}System Settings{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">System Settings</h2><p class="text-muted mb-0" style="font-size:0.82rem;">AI parameters &bull; Map themes &bull; Notification configuration &bull; User management</p></div>
+</div>
+
+<div class="row g-3" data-aos="fade-up">
+    <!-- AI Parameters -->
+    <div class="col-lg-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-brain"></i> AI Parameters</h5></div>
+            <div class="guardian-form">
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2"><label class="form-label mb-0">Mutation Rate</label><span class="font-mono text-warning" id="setMutVal">0.024</span></div>
+                    <input type="range" class="form-range" id="setMutRate" min="0" max="0.2" step="0.001" value="0.024" oninput="document.getElementById('setMutVal').textContent=this.value">
+                    <small class="text-muted">Controls the probability of heuristic deviations during route generation.</small>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between mb-2"><label class="form-label mb-0">Search Depth</label><span class="font-mono text-info" id="setDepthVal">48</span></div>
+                    <input type="range" class="form-range" id="setSearchDepth" min="1" max="100" step="1" value="48" oninput="document.getElementById('setDepthVal').textContent=this.value">
+                    <small class="text-muted">Maximum computational branches for predictive risk assessment.</small>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><label class="form-label mb-0">Neural Pruning</label><br><small class="text-muted">Auto-discard low-confidence paths</small></div>
+                        <div class="form-check form-switch"><input type="checkbox" class="form-check-input" id="neuralPruning" checked></div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><label class="form-label mb-0">Feedback Learning</label><br><small class="text-muted">Integrate manual overrides into model</small></div>
+                        <div class="form-check form-switch"><input type="checkbox" class="form-check-input" id="feedbackLearning"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Map Themes -->
+    <div class="col-lg-6">
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-map"></i> Map Themes</h5></div>
+            <div class="row g-2" id="mapThemeGrid">
+                <div class="col-4"><div class="p-3 text-center border border-primary rounded" style="background:var(--primary); cursor:pointer;"><i class="fas fa-moon text-accent mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-white);">Midnight Cyber</div></div></div>
+                <div class="col-4"><div class="p-3 text-center border rounded" style="background:var(--primary); cursor:pointer; border-color:var(--surface-border) !important;"><i class="fas fa-satellite text-info mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-muted);">Satellite</div></div></div>
+                <div class="col-4"><div class="p-3 text-center border rounded" style="background:var(--primary); cursor:pointer; border-color:var(--surface-border) !important;"><i class="fas fa-layer-group text-success mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-muted);">Terrain</div></div></div>
+                <div class="col-4"><div class="p-3 text-center border rounded" style="background:var(--primary); cursor:pointer; border-color:var(--surface-border) !important;"><i class="fas fa-fire text-warning mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-muted);">Heat Map</div></div></div>
+                <div class="col-4"><div class="p-3 text-center border rounded" style="background:var(--primary); cursor:pointer; border-color:var(--surface-border) !important;"><i class="fas fa-water text-accent mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-muted);">Blueprint</div></div></div>
+                <div class="col-4"><div class="p-3 text-center border rounded" style="background:var(--primary); cursor:pointer; border-color:var(--surface-border) !important;"><i class="fas fa-crosshairs text-danger mb-2" style="font-size:1.5rem;"></i><div style="font-size:0.75rem; color:var(--text-muted);">Tactical</div></div></div>
+            </div>
+        </div>
+
+        <!-- Notification Triggers -->
+        <div class="guardian-card mt-3">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-bell"></i> Notification Triggers</h5></div>
+            <div class="guardian-form">
+                <div class="d-flex justify-content-between align-items-center mb-3"><span style="font-size:0.85rem;">Critical Emergency Alert</span><div class="form-check form-switch"><input type="checkbox" class="form-check-input" checked></div></div>
+                <div class="d-flex justify-content-between align-items-center mb-3"><span style="font-size:0.85rem;">Vehicle Low Fuel Warning</span><div class="form-check form-switch"><input type="checkbox" class="form-check-input" checked></div></div>
+                <div class="d-flex justify-content-between align-items-center mb-3"><span style="font-size:0.85rem;">Route Blocked Alert</span><div class="form-check form-switch"><input type="checkbox" class="form-check-input" checked></div></div>
+                <div class="d-flex justify-content-between align-items-center"><span style="font-size:0.85rem;">AI Optimization Complete</span><div class="form-check form-switch"><input type="checkbox" class="form-check-input"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="col-12">
+        <div class="d-flex gap-3 justify-content-end">
+            <button class="btn-guardian btn-guardian-outline" onclick="showToast('Settings discarded', 'info')"><i class="fas fa-xmark"></i> Discard</button>
+            <button class="btn-guardian btn-guardian-primary" onclick="saveSettings()"><i class="fas fa-check"></i> Apply Configuration</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/settings.js' %}"></script>{% endblock %}

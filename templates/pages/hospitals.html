@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Hospital Management{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">Hospital Management</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Facility capacity monitoring &bull; ICU tracking &bull; Resource allocation</p></div>
+    <button class="btn-guardian btn-guardian-primary" onclick="openCreateHospitalModal()"><i class="fas fa-plus"></i> Add Hospital</button>
+</div>
+<div class="row g-3 mb-3" data-aos="fade-up">
+    <div class="col-md-3"><div class="stat-card info"><div class="stat-card-content"><div class="stat-card-label">Total Beds</div><div class="stat-card-value" id="hBeds">—</div></div><div class="stat-card-icon info"><i class="fas fa-bed"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card danger"><div class="stat-card-content"><div class="stat-card-label">ICU Cases</div><div class="stat-card-value" id="hICU">—</div></div><div class="stat-card-icon danger"><i class="fas fa-heart-pulse"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card success"><div class="stat-card-content"><div class="stat-card-label">Available Beds</div><div class="stat-card-value" id="hAvail">—</div></div><div class="stat-card-icon success"><i class="fas fa-bed-pulse"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card warning"><div class="stat-card-content"><div class="stat-card-label">At Capacity</div><div class="stat-card-value" id="hCapacity">—</div></div><div class="stat-card-icon warning"><i class="fas fa-triangle-exclamation"></i></div></div></div>
+</div>
+<div class="guardian-card" data-aos="fade-up" data-aos-delay="100">
+    <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-hospital"></i> Resource Telemetry</h5></div>
+    <div class="table-responsive">
+        <table class="guardian-table"><thead><tr><th>Name</th><th>District</th><th>Bed Capacity</th><th>ICU Load</th><th>Trauma</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="hospitalsTableBody"></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/hospitals.js' %}"></script>{% endblock %}

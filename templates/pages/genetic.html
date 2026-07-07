@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Genetic Optimization{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/genetic.css' %}">{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">Genetic Optimization</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Evolutionary algorithm &bull; Population-based &bull; Multi-objective fitness optimization</p></div>
+    <button class="btn-guardian btn-guardian-purple" id="runGaBtn" onclick="runGA()"><i class="fas fa-dna"></i> Evolve</button>
+</div>
+<div class="row g-3 mb-3" data-aos="fade-up">
+    <div class="col-md-3"><div class="stat-card info"><div class="stat-card-content"><div class="stat-card-label">Generation</div><div class="stat-card-value" id="gaGen">0</div></div><div class="stat-card-icon info"><i class="fas fa-layer-group"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card success"><div class="stat-card-content"><div class="stat-card-label">Best Fitness</div><div class="stat-card-value" id="gaBest">—</div></div><div class="stat-card-icon success"><i class="fas fa-star"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card warning"><div class="stat-card-content"><div class="stat-card-label">Avg Fitness</div><div class="stat-card-value" id="gaAvg">—</div></div><div class="stat-card-icon warning"><i class="fas fa-chart-line"></i></div></div></div>
+    <div class="col-md-3"><div class="stat-card purple"><div class="stat-card-content"><div class="stat-card-label">Population</div><div class="stat-card-value" id="gaPop">100</div></div><div class="stat-card-icon purple"><i class="fas fa-users"></i></div></div></div>
+</div>
+<div class="genetic-main" data-aos="fade-up" data-aos-delay="100">
+    <div>
+        <div class="guardian-card"><div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-chart-area"></i> Evolutionary Progress</h5></div><canvas id="fitnessChart" height="280"></canvas></div>
+        <div class="guardian-card mt-3"><div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-dna"></i> Optimal Gene Sequence</h5></div><div class="chromosome-display" id="chromosomeDisplay">
+            <div class="gene-block">V:091<div class="gene-indicator"></div></div>
+            <div class="gene-block">D:MV<div class="gene-indicator"></div></div>
+            <div class="gene-block">H:St.J<div class="gene-indicator"></div></div>
+            <div class="gene-block">R:01<div class="gene-indicator"></div></div>
+            <div class="gene-block">T:12m<div class="gene-indicator"></div></div>
+        </div></div>
+    </div>
+    <div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-sliders"></i> Evolutionary Parameters</h5></div>
+            <div class="evo-param"><div class="evo-param-header"><span class="evo-param-label">Mutation Rate</span><span class="evo-param-value text-warning" id="mutRateVal">0.024</span></div><input type="range" class="evo-param-slider" id="mutRate" min="0" max="0.2" step="0.001" value="0.024" oninput="document.getElementById('mutRateVal').textContent=this.value"></div>
+            <div class="evo-param"><div class="evo-param-header"><span class="evo-param-label">Crossover Probability</span><span class="evo-param-value text-accent" id="crossVal">0.85</span></div><input type="range" class="evo-param-slider" id="crossRate" min="0.5" max="1" step="0.01" value="0.85" oninput="document.getElementById('crossVal').textContent=this.value"></div>
+            <div class="evo-param"><div class="evo-param-header"><span class="evo-param-label">Elitism Count</span><span class="evo-param-value text-success" id="eliteVal">2</span></div><input type="range" class="evo-param-slider" id="eliteCount" min="0" max="10" step="1" value="2" oninput="document.getElementById('eliteVal').textContent=this.value"></div>
+            <div class="evo-param"><div class="evo-param-header"><span class="evo-param-label">Population Size</span><span class="evo-param-value text-info" id="popVal">100</span></div><input type="range" class="evo-param-slider" id="popSize" min="20" max="500" step="10" value="100" oninput="document.getElementById('popVal').textContent=this.value"></div>
+        </div>
+        <div class="guardian-card">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-scroll"></i> Mutational History</h5></div>
+            <div class="mutation-log" id="mutationLog">
+                <div class="text-center py-3 text-muted" style="font-size:0.82rem;">
+                    <i class="fas fa-dna mb-2" style="font-size:1.5rem; opacity:0.4;"></i>
+                    <p>Click "Evolve" to start the genetic algorithm</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/genetic.js' %}"></script>{% endblock %}

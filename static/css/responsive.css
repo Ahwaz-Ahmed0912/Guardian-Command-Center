@@ -1,0 +1,83 @@
+/* ======================================================================
+   Guardian AI — Responsive Breakpoints
+   ====================================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .stat-card-value { font-size: 1.6rem; }
+    .navbar-search { width: 200px; }
+    .ai-analytics-btn { display: none; }
+}
+
+/* Mobile */
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: var(--sidebar-width);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .top-navbar {
+        left: 0;
+    }
+
+    .page-content {
+        padding: 16px;
+    }
+
+    .navbar-center {
+        display: none;
+    }
+
+    .navbar-search {
+        width: 160px;
+    }
+
+    /* Overlay when sidebar is open */
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 999;
+        display: none;
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 576px) {
+    .navbar-search {
+        display: none;
+    }
+
+    .dispatch-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    .stat-card {
+        padding: 14px 16px;
+    }
+
+    .stat-card-value {
+        font-size: 1.3rem;
+    }
+
+    .guardian-card {
+        padding: 16px;
+    }
+
+    .page-content {
+        padding: 12px;
+    }
+}

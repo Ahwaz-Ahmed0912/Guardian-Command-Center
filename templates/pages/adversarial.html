@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}AI Decision Engine{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/adversarial.css' %}">{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3" data-aos="fade-down">
+    <div><h2 class="mb-1">AI Decision Engine</h2><p class="text-muted mb-0" style="font-size:0.82rem;">Adversarial Search — Minimax + Alpha-Beta Pruning</p></div>
+    <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-2" style="background:var(--bg-card); border-radius:var(--radius-sm); padding:4px 12px;">
+            <span class="text-muted" style="font-size:0.78rem;">Depth</span>
+            <select id="searchDepth" style="background:transparent; border:none; color:var(--text-white); font-family:var(--font-mono); font-size:0.85rem; outline:none;">
+                <option value="3">3</option>
+                <option value="4" selected>4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+            </select>
+        </div>
+        <button class="btn-guardian btn-guardian-primary" id="runMmBtn" onclick="runMinimax()"><i class="fas fa-chess-knight"></i> Run Minimax</button>
+    </div>
+</div>
+<div class="adversarial-stats-grid" data-aos="fade-up">
+    <div class="stat-card info"><div class="stat-card-content"><div class="stat-card-label">Tree Depth</div><div class="stat-card-value" id="adDepth">4</div></div><div class="stat-card-icon info"><i class="fas fa-arrow-down-long"></i></div></div>
+    <div class="stat-card warning"><div class="stat-card-content"><div class="stat-card-label">Visited Nodes</div><div class="stat-card-value" id="nodesVisited">0</div></div><div class="stat-card-icon warning"><i class="fas fa-circle-nodes"></i></div></div>
+    <div class="stat-card success"><div class="stat-card-content"><div class="stat-card-label">Pruned States</div><div class="stat-card-value" id="nodesPruned">0</div></div><div class="stat-card-icon success"><i class="fas fa-scissors"></i></div></div>
+    <div class="stat-card purple"><div class="stat-card-content"><div class="stat-card-label">Heuristic Score</div><div class="stat-card-value" id="finalScore">—</div></div><div class="stat-card-icon purple"><i class="fas fa-brain"></i></div></div>
+</div>
+<div class="adversarial-main" data-aos="fade-up" data-aos-delay="100">
+    <div>
+        <div class="guardian-card"><div class="guardian-card-header d-flex justify-content-between align-items-center"><h5 class="guardian-card-title"><i class="fas fa-project-diagram"></i> Minimax Decision Tree</h5><button class="btn btn-sm" style="background:rgba(3,218,198,0.15); color:#03dac6; border:1px solid rgba(3,218,198,0.3); font-size:0.72rem; border-radius:4px;" onclick="if(network) network.fit({animation:{duration:500}})"><i class="fas fa-expand"></i> Fit</button></div>
+            <div id="minimaxTree" style="height:550px; border-radius:var(--radius-md); background:#0a0f14;"></div>
+            <div class="minimax-legend"><div class="minimax-legend-item"><span class="minimax-legend-dot optimal"></span> MAX (AI)</div><div class="minimax-legend-item"><span class="minimax-legend-dot pruned"></span> MIN (Adversary)</div></div>
+        </div>
+        <div class="guardian-card mt-3">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-terminal"></i> AI Rationalization Engine</h5></div>
+            <div class="rationalization-console" id="adConsole">
+                <div><span class="prompt">[SYSTEM]</span> Adversarial engine initialized. Awaiting event trigger...</div>
+                <div><span class="prompt">[INFO]</span> Max depth: 4 | Pruning: Alpha-Beta | Heuristic: Multi-factor</div>
+            </div>
+        </div>
+    </div>
+    <div>
+        <div class="guardian-card"><div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-map-location-dot"></i> Active Incident Map</h5></div><div id="adversarialMap" style="height:350px; border-radius:var(--radius-md);"></div></div>
+        <div class="heuristic-box mt-3">
+            <h5><i class="fas fa-calculator"></i> Heuristic Function</h5>
+            <p>H(s) = α·distance + β·fuel + γ·time + δ·driver_load + ε·hospital_capacity</p>
+            <p>Weights: α=0.25, β=0.20, γ=0.25, δ=0.15, ε=0.15</p>
+        </div>
+        <div class="guardian-card mt-3">
+            <div class="guardian-card-header"><h5 class="guardian-card-title"><i class="fas fa-route"></i> Best Decision</h5></div>
+            <div class="p-3"><span class="text-muted" style="font-size:0.82rem;" id="bestDecision">Run Minimax to generate decision...</span></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"></script>
+<script src="{% static 'js/map_utils.js' %}"></script>
+<script src="{% static 'js/decision.js' %}"></script>
+{% endblock %}

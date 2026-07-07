@@ -1,0 +1,116 @@
+{% load static %}
+{% load guardian_tags %}
+<!-- ============================================================
+     Guardian AI — Sidebar Navigation
+     Matches the design: dark sidebar with icon + text nav items
+     ============================================================ -->
+<aside class="sidebar" id="sidebar">
+    <!-- Logo -->
+    <div class="sidebar-brand">
+        <div class="brand-icon">
+            <i class="fas fa-shield-halved"></i>
+        </div>
+        <div class="brand-text">
+            <span class="brand-name">Guardian AI</span>
+            <span class="brand-subtitle">Command Center</span>
+        </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-item">
+                <a href="{% url 'dashboard' %}" class="nav-link {% active_link request 'dashboard' %}">
+                    <i class="fas fa-grip-vertical"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'emergencies' %}" class="nav-link {% active_link request 'emergencies' %}">
+                    <i class="fas fa-diamond-turn-right"></i>
+                    <span>Emergency Center</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'vehicles' %}" class="nav-link {% active_link request 'vehicles' %}">
+                    <i class="fas fa-truck-medical"></i>
+                    <span>Vehicles</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'drivers' %}" class="nav-link {% active_link request 'drivers' %}">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Drivers</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'hospitals' %}" class="nav-link {% active_link request 'hospitals' %}">
+                    <i class="fas fa-hospital"></i>
+                    <span>Hospitals</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'stations' %}" class="nav-link {% active_link request 'stations' %}">
+                    <i class="fas fa-building-shield"></i>
+                    <span>Stations</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'routes' %}" class="nav-link {% active_link request 'routes' %}">
+                    <i class="fas fa-route"></i>
+                    <span>Routes</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'scheduling' %}" class="nav-link {% active_link request 'scheduling' %}">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Scheduling</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'genetic' %}" class="nav-link {% active_link request 'genetic' %}">
+                    <i class="fas fa-dna"></i>
+                    <span>Genetic Optimizer</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'adversarial' %}" class="nav-link {% active_link request 'adversarial' %}">
+                    <i class="fas fa-chess-knight"></i>
+                    <span>Decision Engine</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'analytics' %}" class="nav-link {% active_link request 'analytics' %}">
+                    <i class="fas fa-chart-mixed"></i>
+                    <span>Analytics</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{% url 'settings' %}" class="nav-link {% active_link request 'settings' %}">
+                    <i class="fas fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Bottom Section -->
+    <div class="sidebar-bottom">
+        <!-- Emergency Mode Button -->
+        <a href="{% url 'emergencies' %}" class="emergency-mode-btn" id="emergencyModeBtn">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Initiate Emergency Mode</span>
+        </a>
+
+        <div class="sidebar-footer-links">
+            <a href="#" class="footer-link">
+                <i class="fas fa-circle-question"></i>
+                <span>Support</span>
+            </a>
+            <a href="{% url 'logout' %}" class="footer-link">
+                <i class="fas fa-right-from-bracket"></i>
+                <span>Sign Out</span>
+            </a>
+        </div>
+    </div>
+</aside>
